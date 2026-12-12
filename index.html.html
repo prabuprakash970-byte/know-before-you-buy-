@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Know Before You Buy · Man Matters (student prototype)</title>
+<meta name="claude:search" content="A black-and-white hair-care decision helper. Answer a short questionnaire, see products with honest budget tiers, compare up to three, and track your routine with a daily streak. Colorless monochrome design with a floating bottom navigation bar. Student prototype, not official.">
+<style>
+:root{--ink:#242424;--ink2:#414141;--muted:#676767;--accent:#1F1F1F;--accent-d:#111111;--accent-s:#E6E6E6;--line:#D6D6D6;--warn:#5D5D5D;--warn-s:#EAEAEA;--bad:#535353;--bad-s:#E7E7E7;--bg:#EAEAEA;--surf:#FAFAFA}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:calc(74px + env(safe-area-inset-bottom));background:var(--surf);display:flex;flex-direction:column}
+.bar{background:var(--ink);color:#E8E8E8;font-size:12px;text-align:center;padding:6px 12px}
+header{padding:12px 18px 6px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:13px}.brand small{display:block;font-weight:500;letter-spacing:0;color:var(--muted);font-size:11px}
+nav{display:flex;gap:2px;overflow-x:auto;margin:6px -8px 0}
+nav button{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:13px;color:var(--muted);padding:8px;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--accent-d);font-weight:700;border-color:var(--accent)}
+main{padding:20px 18px 28px;flex:1;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+h1{font-size:26px;line-height:1.2;margin:4px 0 10px;letter-spacing:-.01em}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}p{margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d);margin:0 0 6px}
+.btn{display:block;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf);font:inherit;font-weight:700;font-size:15px;color:var(--ink);padding:11px 16px;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.ghost{border:0;background:none;color:var(--accent-d);min-height:36px}.btn.sm{display:inline-block;width:auto;min-height:36px;font-size:13px;padding:6px 12px;margin:4px 4px 0 0}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #A8A8A8;outline-offset:2px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--accent-s);border-radius:14px;padding:12px}.tile b{display:block;color:var(--accent-d);margin-bottom:2px}.tile span{font-size:13px;color:var(--ink2)}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--surf);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.alert{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}.alert.warn{background:var(--warn-s);color:var(--warn)}.alert.bad{background:var(--bad-s);color:var(--bad)}.alert.info{background:var(--accent-s);color:var(--accent-d)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#E5E5E5;color:var(--ink2);margin-right:4px}.pill.rx{background:var(--warn-s);color:var(--warn)}.pill.ok{background:var(--accent-s);color:var(--accent-d)}
+.progress{height:6px;background:#E5E5E5;border-radius:99px;margin:4px 0 18px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;background:var(--surf);font:inherit;color:inherit;cursor:pointer;min-height:50px;transition:.15s}
+.opt.on{border-color:var(--accent);background:var(--accent-s);font-weight:600}.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid #C4C4C4;flex:0 0 18px}.opt.multi .dot{border-radius:5px}.opt.on .dot{border-color:var(--accent);background:var(--accent)}
+.prod{display:flex;gap:14px;align-items:flex-start}.prod svg{width:84px;height:84px;flex:0 0 84px;border-radius:14px;background:#EFEFEF}
+.price{font-size:22px;font-weight:800}
+dl.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0;font-size:14px}dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;font-weight:600;text-align:right}
+.tl{border-left:3px solid var(--accent);padding:4px 0 12px 14px;margin-left:6px}.tl b{display:block;color:var(--accent-d);font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.bars div{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:4px 0 2px}.bars i{display:block;background:var(--accent)}.bars i.o{background:#A5A5A5}
+label.f{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #C4C4C4;border-radius:12px;background:var(--surf)}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px}.chk input{width:auto}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:26px 20px 18px;margin-bottom:14px}.hero h1{color:#fff;font-size:30px}.lead{color:#D6D6D6;font-size:16px}.hero .btn.ghost{color:#fff}
+.ico{font-size:26px;display:block;margin-bottom:4px}.bigi{font-size:54px;line-height:1.1;margin:4px 0}.circ{width:52px;height:52px;border-radius:50%;background:var(--accent-s);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;text-align:center;gap:4px}.fs b{display:block;font-size:13px}.fs span{font-size:12px;color:var(--muted)}.arr{font-size:28px;color:#C4C4C4;padding-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:var(--bg);border-radius:14px;padding:10px 4px;text-align:center}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+.brs .br{display:grid;grid-template-columns:62px 1fr 74px;gap:8px;align-items:center;font-size:12px;margin:5px 0}.br div{background:#E5E5E5;border-radius:8px;height:14px;overflow:hidden}.br i{display:block;height:100%;background:var(--accent);border-radius:8px}.br b{text-align:right}
+.meter{border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;margin:8px 0}.meter.ok{background:var(--accent-s);color:var(--accent-d)}.meter.bad{background:var(--warn-s);color:var(--warn)}
+.fine{font-size:11px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 10px}
+.tlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.tn{background:var(--bg);border-radius:16px;padding:14px 10px;text-align:center}.tn b{display:block;color:var(--accent-d);font-size:13px}.tn span{font-size:13px}
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;margin:0;display:flex;justify-content:space-around;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;overflow:visible}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;border:0;padding:4px 2px;min-width:0;color:var(--muted)}#nav button.on{color:var(--accent-d);border:0}
+#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+details summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--accent-d);padding:6px 0}.tile{text-align:center}
+footer{padding:14px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.df th,.df td{background:#F0F0F0}.card details[open] summary{margin-bottom:4px}select{margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}.dayb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surf);font:inherit;font-size:13px;cursor:pointer;padding:2px}.dayb small{display:block;font-size:11px;height:12px}.dayb.done{background:var(--accent-s);border-color:var(--accent);color:var(--accent-d)}.dayb.missed{background:var(--warn-s);border-color:var(--warn);color:var(--warn)}
+
+:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+body{background:var(--bg)}h1,h2,h3,.price,.snum{font-family:var(--serif)}h1{font-weight:700;letter-spacing:-.015em}
+.app{background:var(--surf);padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px}
+.brand{letter-spacing:.06em;font-size:14px}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.card{border-radius:20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -16px rgba(0,0,0,.25)}
+.btn{border-radius:999px}.btn.primary{box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.hero{background:linear-gradient(160deg,#2A2A2A,#121212);border-radius:26px}
+.opt{border-radius:16px}.tile,.tn,.stat{background:var(--bg)}
+.chip{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:6px 12px 6px 9px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chip svg{width:18px;height:18px}.chip.zero{color:var(--muted)}
+.fl{fill:#1F1F1F}.zero .fl,.streak.zero .fl{fill:#B1B1B1}
+.streak{background:linear-gradient(180deg,var(--surf),#EEEEEE);text-align:center}
+.srow{display:flex;align-items:center;justify-content:center;gap:12px}.srow svg{width:64px;height:64px}
+.snum{font-size:64px;line-height:1;font-weight:700}.snum.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.6)}}
+.sdots{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}.sd{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.sd.done{background:var(--accent);border-color:var(--accent);color:#fff}.sd.now{border-color:var(--accent);color:var(--accent-d);font-weight:700}
+.badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}.badges .pill{margin:0;opacity:.45}.badges .pill.got{opacity:1;background:var(--accent-s);color:var(--accent-d)}
+.btn:disabled{opacity:.7;cursor:default;box-shadow:none}
+.lb{display:none}
+#nav{bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:400px;background:#242424;border:0;border-radius:999px;padding:7px;justify-content:space-between;gap:4px;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;margin:0}
+#nav button{flex:0 0 auto;position:relative;flex-direction:row;gap:8px;height:46px;min-width:46px;justify-content:center;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:#B3B3B3;background:none}
+#nav button.on{flex:1 1 auto;background:#4A4A4A;color:#F0F0F0;max-width:150px}#nav button.on .lb{display:inline}
+#nav button:focus-visible{outline:2px solid #CFCFCF;outline-offset:2px}
+#nav .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#A2A2A2;border:2px solid #242424;box-sizing:content-box}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#E8E8E8;--ink2:#C9C9C9;--muted:#9B9B9B;--accent:#E8E8E8;--accent-d:#F2F2F2;--accent-s:#2A2A2A;--line:#373737;--warn:#C0C0C0;--warn-s:#323232;--bad:#B6B6B6;--bad-s:#303030;--bg:#151515;--surf:#1E1E1E}
+:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .sd.done{color:#111111}
+:root:not([data-theme="light"]) .streak{background:var(--surf)}:root:not([data-theme="light"]) .opt .dot{border-color:#575757}
+:root:not([data-theme="light"]) #nav{background:#0D0D0D;border:1px solid #2C2C2C}:root:not([data-theme="light"]) #nav .dot{border-color:#0D0D0D}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tbtn{flex:1;min-width:0;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}.tbtn b{display:block}.rf{display:flex;align-items:center;gap:3px;font-weight:700}.rf svg{width:20px;height:20px}.rf.zero .fl{fill:#B1B1B1}
+.alert{border:1px solid var(--line);border-left:4px solid var(--ink)}.alert.info{border-left-color:var(--line)}.pill.rx{border:1px solid currentColor}.dayb.missed{border-style:dashed}.meter.bad{border:1px dashed currentColor}.meter.ok{border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">Student prototype · Not official · Demo data is fictional</div>
+  <header><div class="brand">MAN MATTERS<small>Know Before You Buy</small></div><button class="chip" id="chip" data-go="track" aria-label="Routine streak"></button></header>
+  <main id="app" tabindex="-1"></main>
+  <footer>Prices come from public listings (Oct–Dec 2026) and are not re-verified; each product shows its sources. Guidance only, not a diagnosis. Minoxidil products are marked prescription-required on Man Matters’ site.<br><button class="btn ghost" style="display:inline;width:auto;min-height:0;padding:4px 0;font-size:12px" data-go="admin">Admin demo</button> · <button class="btn ghost" style="display:inline;width:auto;min-height:0;padding:4px 0;font-size:12px" data-act="wipeall">Delete all my data</button><br>Demo only: accounts, answers and photos live in this browser (localStorage), not on a server. This is not secure login: do not use a real password.</footer>
+  <nav id="nav" aria-label="Main"></nav>
+</div>
+<script>
+/* ===== PRODUCT DATA (from your prototype's public listings; prices NOT re-verified; url = manufacturer site, replace with exact product page once confirmed) ===== */
+const BASE_PRODUCTS=[
+ {id:'growmax',name:'Growmax 5% Minoxidil + Procapil Solution',category:'Prescription topical',format:'Topical solution',size:'60 ml',price:799,regular:null,packDays:30,rx:true,art:'bottle',
+  purpose:'Topical treatment for hair fall and thinning (pattern hair loss).',ingredients:'Minoxidil IP 5% w/v, Procapil, D-Phenoxyethanol (preservative)',
+  precautions:'Scalp irritation is possible. Stop and seek advice for dizziness, fast heartbeat, swelling or severe irritation. Wash hands after use.',
+  doctor:'Flagged prescription-only on Man Matters\u2019 site. A doctor should confirm it suits you before you start.',why:'Minoxidil is the most studied topical option for pattern hair loss.',limits:'Works only while used; evidence is strongest for crown thinning.',url:'https://manmatters.com',needsV:true,usage:'',src:[['Clinikally listing (composition)','https://www.clinikally.com/products/man-matters-growmax-5-hair-topical-solution'],['Price tracker reading manmatters.com, 26 Oct 2026','https://zoutons.com/news/man-matters-price-list-october-2026'],['Retailer listing (60 ml)','https://www.desertcart.co.th/products/477435869-minoxidil-solution-5']],active:true,verified:'Not verified on the official page. Tracker data: ₹799 MRP / ₹699 selling on 26 Oct 2026; app uses ₹799.'},
+ {id:'kit',name:'Growmax + Stage 2 Hair Growth Kit',category:'Prescription kit',format:'Kit (solution + gummies)',size:'1 kit',price:999,regular:null,packDays:30,rx:true,art:'box',
+  purpose:'Minoxidil solution plus biotin gummies in one box.',ingredients:'Minoxidil 5%, Procapil, Biotin, Zinc, Vitamins A, C, E',
+  precautions:'Same as Growmax. Biotin can distort some blood tests: tell your doctor and lab.',doctor:'Contains minoxidil (prescription-only). Doctor first. Listings range from about \u20B9999 to \u20B91,216.',why:'Bundles the solution with gummies for people who want one routine.',limits:'The gummies add convenience, not proven extra hair benefit.',url:'https://manmatters.com',needsV:true,usage:'',src:[['Clinikally listing (composition)','https://www.clinikally.com/products/man-matters-growmax-stage-2-hair-growth-kit']],active:true,verified:'Composition from a retailer listing; price and pack contents not verified.'},
+ {id:'gummies',name:'Man Matters Nourish Biotin Hair Gummies (30)',category:'Supplement',format:'Gummies',size:'30 gummies',price:549,regular:null,packDays:30,rx:false,art:'jar',
+  purpose:'Daily nutrition support for general hair care. Not a treatment for hair loss.',ingredients:'Biotin, zinc, vitamins A, C, E',
+  precautions:'Do not exceed the stated amount. Biotin can distort thyroid and heart blood tests.',doctor:'Check with a doctor or pharmacist if unsure, especially if you take other supplements.',why:'A general nutrition option when you want maintenance, not treatment.',limits:'Benefit is mainly shown where a deficiency exists. Not a substitute for assessment.',url:'https://manmatters.com',needsV:true,usage:'',src:[],active:true,verified:'No source found yet. Every detail is unverified.'}];
+BASE_PRODUCTS.forEach(p=>p.vs=({growmax:'partial',kit:'partial',gummies:'none'})[p.id]);
+const EXPECT={
+ growmax:{before:'Doctor first. Daily use for months.',m1:'No visible regrowth. Extra shedding possible.',m23:'Still early. Judge with photos.',beyond:'Stopping may bring loss back. Review at 4\u20136 months.',claim:'Listing timelines are marketing.',evidence:'Minoxidil has trial support. Procapil has little.'},
+ kit:{before:'Doctor first. Check allergies.',m1:'No visible change.',m23:'Too early to judge.',beyond:'Reassess at 4\u20136 months.',claim:'Combined-benefit claims.',evidence:'No proof the gummies add benefit.'},
+ gummies:{before:'A supplement, not a treatment. Tell your lab about biotin.',m1:'No visible change.',m23:'Change is unlikely.',beyond:'Worried? Get assessed.',claim:'Hair-strength claims.',evidence:'Helps mainly if deficient.'}};
+/* ===== STORAGE (localStorage demo; not secure) ===== */
+const K='kbyb2';let DB;
+function dbLoad(){try{DB=JSON.parse(localStorage.getItem(K))}catch(e){}DB=Object.assign({ov:{},custom:[],hist:{},ev:{},users:[],sess:null,assess:[],cmp:[],cmpLog:[],prog:{start:null,pid:null,photos:[],notes:[],missed:0,remind:'weekly',review:null,log:{},checks:[]},guide:'No products shown until a doctor has checked you.'},DB||{})}
+function dbSave(){try{DB.progs=DB.progs||{};DB.progs[(user()?(user().id||user().email):'guest')]=DB.prog}catch(e){}try{localStorage.setItem(K,JSON.stringify(DB));return true}catch(e){alert('Storage is full or blocked. Delete an old photo and try again.');return false}}
+dbLoad();DB.prog.log=DB.prog.log||{};DB.prog.checks=DB.prog.checks||[];
+const ev=n=>{DB.ev[n]=(DB.ev[n]||0)+1;dbSave()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'\u20B9'+Math.round(n).toLocaleString('en-IN');
+const products=(all)=>[...BASE_PRODUCTS,...DB.custom].map(p=>Object.assign({},p,DB.ov[p.id]||{})).filter(p=>all||p.active);
+const byId=id=>products(true).find(p=>p.id===id);
+/* ===== COST ===== */
+const packs=(p,d)=>Math.ceil(d/p.packDays),total=(p,d)=>packs(p,d)*p.price,perMonth=p=>p.price*30/p.packDays,perDay=p=>p.price/p.packDays;
+/* ===== QUESTIONNAIRE ===== */
+const Q=[
+ {k:'concern',i:'',t:'What is your main hair-care concern?',o:[['fall','Hair fall'],['thin','Hair thinning'],['reced','Receding hairline'],['crown','Crown thinning'],['maint','General hair maintenance'],['unsure','Not sure']]},
+ {k:'duration',i:'',t:'How long have you had this concern?',o:[['lt3','Less than 3 months'],['m6','3–6 months'],['m12','6–12 months'],['gt12','More than a year'],['unsure','Not sure']]},
+ {k:'area',i:'',t:'Which area concerns you most?',o:[['hairline','Hairline'],['crown','Crown'],['overall','Overall scalp'],['general','General hair health'],['unsure','Not sure']]},
+ {k:'priority',i:'',t:'What is your main priority?',o:[['options','Understanding treatment options'],['maint','General hair-care maintenance'],['nutri','Nutritional support'],['products','Understanding available products'],['unsure','Not sure']]},
+ {k:'prev',i:'',t:'Have you used Man Matters products before?',o:[['now','Yes, currently using'],['past','Yes, used previously'],['no','No'],['unsure','Not sure']]},
+ {k:'stopped',i:'',if:a=>a.prev==='past',t:'Why did you stop using it?',o:[['cost','Too expensive'],['results','Did not notice expected results'],['routine','Difficult to follow the routine'],['side','Side effects or discomfort'],['forgot','Forgot to use it'],['other','Other']]},
+ {k:'ease',i:'',t:'How important is ease of application?',o:[['very','Very important'],['some','Somewhat important'],['not','Not important']]},
+ {k:'form',i:'',t:'Do you prefer a topical product, a supplement, or are you unsure?',o:[['top','Topical (applied to the scalp)'],['supp','Supplement'],['unsure','Not sure']]},
+ {k:'budget',i:'',t:'What is your monthly budget?',o:[['u500','Below ₹500'],['b1','₹500–₹1,000'],['b15','₹1,000–₹1,500'],['b25','₹1,500–₹2,500'],['o25','Above ₹2,500']]},
+ {k:'health',i:'',multi:1,t:'Any health conditions, medications, scalp problems or allergies that may be relevant? Choose all that apply.',note:'This is a safety check, not a diagnosis. We ask so we can point you to a professional when that is the safer step. Answers stay on this device.',o:[['sudden','Sudden or patchy hair loss'],['scalp','Scalp irritation, pain or sores'],['medical','Medical condition or medication'],['allergy','Known product allergy'],['unsure','Not sure'],['doctor','I would rather talk to a doctor'],['none','None of these']]}];
+const LBL={};Q.forEach(q=>q.o.forEach(([v,l])=>LBL[q.k+':'+v]=l));
+const BUD={u500:500,b1:1000,b15:1500,b25:2500,o25:Infinity};
+const blank=()=>({health:[]}),vis=()=>Q.filter(q=>!q.if||q.if(S.a)),L=k=>LBL[k+':'+S.a[k]];
+function decide(a,prods){
+ const h=new Set(a.health),R=[];
+ if(h.has('sudden'))R.push('Sudden or patchy hair loss');
+ if(h.has('scalp'))R.push('Scalp pain, irritation or sores');
+ if(h.has('medical'))R.push('A medical condition or medication');
+ if(h.has('doctor'))R.push('You said you would rather talk to a doctor');
+ if(a.stopped==='side')R.push('Discomfort or side effects from a product you used before');
+ if(R.length)return{out:'C',reasons:R};
+ const miss=['concern','duration','area'].filter(k=>a[k]==='unsure');
+ if(miss.length>=2)return{out:'B',miss};
+ const treat=['fall','thin','reced','crown'].includes(a.concern)&&!['maint','nutri'].includes(a.priority)&&a.form!=='supp';
+ const allergy=h.has('allergy'),max=BUD[a.budget];
+ const rx=prods.filter(p=>p.rx),sup=prods.filter(p=>!p.rx);
+ let rel,alt;if(treat){rel=allergy?[]:rx;alt=sup}else{rel=sup;alt=[]}
+ const reassess=a.stopped==='results'||a.duration==='gt12'||a.concern==='reced'||h.has('unsure');
+ const why=p=>p.rx?'You chose "'+LBL['concern:'+a.concern].toLowerCase()+'" and want to understand treatment options. A minoxidil topical is the most-studied topical for pattern hair loss, and needs a doctor\u2019s advice.':'You chose "'+LBL['concern:'+a.concern].toLowerCase()+'"'+(a.priority==='nutri'?' and nutritional support':'')+'. This supports general hair care; it does not treat hair loss.';
+ const mk=p=>({p,why:why(p)+(p.rx&&a.ease==='very'?' You said ease of application matters: this is a topical used regularly, and usage directions are not yet verified here.':''),over:perMonth(p)>max?perMonth(p)-max:0});
+ const sel=new Set([...rel,...alt].map(p=>p.id));
+ const notSel=prods.filter(p=>!sel.has(p.id)).map(p=>({p,r:p.rx?(allergy?'You reported an allergy, so medicated products are hidden until a doctor has reviewed it.':'Your answers point to general care or nutrition, not treatment. This is a prescription-category topical.'):'It is a supplement, not a hair-loss treatment.'}));
+ return{out:'A',general:!treat,rel:rel.map(mk),alt:alt.map(mk),allergy,reassess,treat,max,notSel};
+}
+/*END*/
+/* ===== STATE / UI helpers ===== */
+let S={route:'home',step:0,a:blank(),f:{},res:null,admin:false,atab:'overview',open:null};
+const art=t=>{const b={bottle:'<rect x="36" y="14" width="18" height="12" rx="3" fill="#353535"/><rect x="30" y="26" width="30" height="8" rx="2" fill="#5F5F5F"/><rect x="26" y="34" width="38" height="44" rx="8" fill="#fff" stroke="#C9C9C9" stroke-width="2"/><path d="M45 52c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#5F5F5F"/>',jar:'<rect x="24" y="14" width="42" height="10" rx="3" fill="#272727"/><rect x="20" y="26" width="50" height="50" rx="10" fill="#fff" stroke="#C9C9C9" stroke-width="2"/><circle cx="36" cy="46" r="6" fill="#808080"/><circle cx="50" cy="54" r="6" fill="#5F5F5F"/><circle cx="58" cy="44" r="5" fill="#9D9D9D"/>',box:'<rect x="14" y="24" width="62" height="46" rx="8" fill="#fff" stroke="#C9C9C9" stroke-width="2"/><rect x="14" y="24" width="62" height="14" rx="6" fill="#272727"/><rect x="24" y="46" width="12" height="20" rx="2" fill="#5F5F5F"/><rect x="42" y="44" width="12" height="22" rx="2" fill="#656565"/><rect x="58" y="50" width="10" height="16" rx="2" fill="#3F3F3F"/>'}[t]||'';return `<svg viewBox="0 0 84 84" role="img" aria-label="Simple illustration, not product packaging">${b}</svg>`};
+const NAV=[['home','Home'],['discover','Discover Products'],['compare','Compare'],['track','My Progress'],['account','My Account']];
+const ANAV=[['overview','Overview'],['products','Products'],['rules','Recommendation Rules'],['pricing','Pricing'],['insights','Customer Insights'],['analytics','Analytics']];
+const user=()=>DB.users.find(u=>u.email===DB.sess);
+/* Per-user scoping: DB.prog is the ACTIVE progress object; each account (and the logged-out "guest") has its own copy in DB.progs. Demo only, not secure. */
+const freshProg=()=>({start:null,pid:null,photos:[],notes:[],missed:0,remind:'weekly',review:null,log:{},checks:[]});
+const pk=()=>{const u=user();return u?(u.id||u.email):'guest'};
+function swapSess(em){DB.progs[pk()]=DB.prog;DB.sess=em;DB.prog=DB.progs[pk()]||freshProg();DB.prog.log=DB.prog.log||{};DB.prog.checks=DB.prog.checks||[];S.res=null;DB.cmp=[]}
+DB.progs=DB.progs||{};DB.fb=DB.fb||[];if(DB.progs[pk()])DB.prog=DB.progs[pk()];DB.prog.log=DB.prog.log||{};DB.prog.checks=DB.prog.checks||[];
+const VS={official:'Verified on official source',retailer:'Verified on retailer source',partial:'Partially verified',none:'Not yet verified'};
+const safe=u=>/^https:\/\//i.test(u||'')?u:'#',nv=x=>x&&String(x).trim()?esc(x):'Information not yet verified.';
+/* ===== CARDS / COST ===== */
+const isHome=u=>/^https?:\/\/(www\.)?manmatters\.com\/?$/.test(u||''),srcs=p=>(p.src&&p.src.length)?p.src.map(([l,u])=>`<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join('; '):'none found';
+const bar=(l,v,mx)=>`<div class="br"><span>${l}</span><div><i style="width:${Math.max(6,v/mx*100)}%"></i></div><b>${inr(v)}</b></div>`;
+function costPanel(p,max){const m=perMonth(p),t90=total(p,90),t180=total(p,180),d=m-max;
+ /* Budget tiers: within; slightly above (up to 25% over); outside. Options are never hidden for cost. */
+ const t=!isFinite(max)?'':d<=0?['ok','Within your '+inr(max)+' monthly budget']:d<=max*.25?['bad','Slightly above budget: '+inr(d)+' over '+inr(max)]:['bad','Outside budget: '+inr(d)+' over '+inr(max)+' a month'];
+ return `<div class="brs">${bar('30 days',m,t180)}${bar('90 days',t90,t180)}${bar('6 months',t180,t180)}</div>${t?`<div class="meter ${t[0]}">${t[1]}</div>`:''}<p class="fine">Estimate · listed price · ${packs(p,90)} pack(s) per 90 days, ${packs(p,180)} per 180 days · ${inr(perDay(p))}/day${p.vs==='official'?'':' · price not confirmed on the official page'}. No result is guaranteed in this period.</p>`}
+function card(it,i,tag){const p=it.p,inCmp=DB.cmp.includes(p.id);
+ return `<article class="card"><div class="prod">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" style="width:84px;height:84px;object-fit:contain;border-radius:14px;flex:0 0 84px">`:art(p.art)}<div style="min-width:0"><h3>${esc(p.name)}</h3><span class="pill ${p.rx?'rx':'ok'}">${p.rx?'\uD83E\uDE7A Doctor first':'\uD83C\uDF6C Supplement'}</span><span class="pill">${tag}</span><span class="pill ${p.vs==='official'?'ok':'rx'}">${VS[p.vs]||VS.none}</span><div style="margin-top:4px"><span class="pill">${esc(p.format)}</span><span class="pill">${esc(p.size)}</span></div></div></div>
+ <div class="stats"><div class="stat"><b>${inr(p.price)}</b><span>per pack</span></div><div class="stat"><b>${p.packDays} days</b><span>lasts</span></div><div class="stat"><b>${inr(total(p,90))}</b><span>90 days</span></div></div>
+ ${costPanel(p,it.max??Infinity)}
+ <details ${it.why?'open':''}><summary>Details</summary><p class="small"><b>For:</b> ${esc(p.purpose)}<br><b>Contains:</b> ${esc(p.ingredients)}<br><b>Not for:</b> not a hair-loss treatment unless stated; not a diagnosis.<br><b>Careful:</b> ${nv(p.precautions)}<br><b>Limit:</b> ${nv(p.limits)}<br><b>Doctor:</b> ${esc(p.doctor)}<br><b>Usage:</b> ${nv(p.usage)}<br><b>Sources:</b> ${srcs(p)}<br><b>Last verified:</b> ${esc(p.verified||'Not verified')}${it.why?'<br><b>Why shown:</b> '+esc(it.why):''}</p></details>
+ <button class="btn sm" data-act="cmp" data-id="${p.id}">${inCmp?'\u2713 Comparing':'+ Compare'}</button><button class="btn sm" data-go="expect:${p.id}">\u23F3 What to expect</button>
+ <a class="btn primary" data-act="buy" href="${esc(safe(p.url))}" target="_blank" rel="noopener noreferrer">${isHome(p.url)?'Man Matters site (exact page not verified)':'Official product page'}</a></article>`}
+/* ===== SCREENS ===== */
+function home(){return `<div class="hero"><p class="eyebrow" style="color:#C2C2C2">Make an informed hair-care decision before you spend</p><h1>Not sure which hair-care product is right to explore?</h1><p class="lead">Understand your options, compare products, know the cost, and make a more informed decision before buying.</p><button class="btn primary" data-act="start">Help Me Choose</button><button class="btn ghost" data-act="explore">Explore Products</button></div>
+ <div class="card" id="how"><h3>How it works</h3><ol class="small" style="padding-left:18px;margin:6px 0"><li>Understand your concern</li><li>Explore relevant options</li><li>Compare ingredients and costs</li><li>Understand expectations</li><li>Make an informed decision</li></ol></div>
+ <div class="card"><span class="pill">Demo · fictional customers</span><h3 style="margin-top:6px">Try a sample journey</h3><button class="btn" data-act="demo" data-id="0">1 · First-time customer, small budget</button><button class="btn" data-act="demo" data-id="1">2 · Stopped because of cost</button><button class="btn" data-act="demo" data-id="2">3 · No expected results</button><button class="btn" data-act="demo" data-id="3">4 · Finds the routine hard</button><button class="btn" data-act="demo" data-id="4">5 · Sudden or patchy hair loss</button></div>`}
+function quiz(){const V=vis(),q=V[S.step],v=S.a[q.k],arr=Array.isArray(v)?v:v?[v]:[];
+ return `<p class="eyebrow">Question ${S.step+1} of ${V.length}</p><div class="progress" role="progressbar" aria-valuenow="${S.step+1}" aria-valuemax="${V.length}"><i style="width:${(S.step+1)/V.length*100}%"></i></div>
+ <div class="center"><div class="bigi">${q.i}</div></div><h2>${q.t}</h2>${q.note?`<div class="alert info">${q.note}</div>`:''}<div class="og">${q.o.map(([x,l])=>`<button class="opt ${q.multi?'multi':''} ${arr.includes(x)?'on':''}" aria-pressed="${arr.includes(x)}" data-act="pick" data-v="${x}"><span class="dot"></span><span>${l}</span></button>`).join('')}</div>
+ <p id="err" class="small" role="alert" style="color:var(--bad)"></p><button class="btn primary" data-act="next">${S.step===V.length-1?'See my results':'Next'}</button><p class="fine center">You can go back and change any answer.</p>`}
+function plist(){const f=S.f;let ps=products().filter(p=>(!f.cat||p.category===f.cat)&&(!f.fmt||p.format===f.fmt)&&(!f.goal||(f.goal==='t')===p.rx)&&(!f.price||(f.price==='1'?p.price<600:f.price==='2'?p.price>=600&&p.price<900:p.price>=900)));
+ if(f.sort==='lo')ps.sort((a,b)=>a.price-b.price);if(f.sort==='hi')ps.sort((a,b)=>b.price-a.price);if(f.sort==='cat')ps.sort((a,b)=>a.category.localeCompare(b.category));return ps}
+function sel(id,l,opts){return `<label class="f" for="f-${id}">${l}</label><select id="f-${id}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${(S.f[id]||'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`}
+function discover(){
+ if(!S.res){const all=products(),ps=plist(),u=k=>[...new Set(all.map(p=>p[k]))].map(x=>[x,x]);
+  return `<p class="eyebrow">Discover products</p><h1>All products</h1><div class="alert info">Unfiltered list. <a href="#" data-act="start">Take the personalised check</a> for matches.</div><div class="card"><div class="og">${sel('cat','Category',[['','All'],...u('category')])}${sel('fmt','Format',[['','All'],...u('format')])}${sel('goal','Purpose',[['','All'],['t','Hair-loss treatment (doctor first)'],['n','Nutrition / general care']])}${sel('price','Price',[['','Any'],['1','Under ₹600'],['2','₹600–₹899'],['3','₹900 and above']])}${sel('sort','Sort by',[['','Default'],['lo','Price: low to high'],['hi','Price: high to low'],['cat','Category']])}</div></div>${ps.length?ps.map(p=>card({p,why:''},0,'Not personalised')).join(''):'<div class="alert info">No products match these filters.</div>'}`}
+ const d=S.res;ev('resultViews');
+ const demo=S.demo?`<div class="alert info"><b>Demo scenario ${S.demo}</b> · fictional customer.</div>`:'';
+ if(d.out==='C')return `${demo}<div class="center"><div class="bigi"></div><h1>Please see a doctor first</h1></div><p>Based on what you told us, we are not showing products. Here is what triggered this:</p><div class="chips">${d.reasons.map(r=>`<span class="pill rx" style="font-size:13px;padding:7px 12px">${esc(r)}</span>`).join('')}</div><div class="alert bad">${esc(DB.guide)}</div><div class="card"><h3>Why we are not recommending a product</h3><p class="small">Sudden or patchy loss, scalp pain or sores, medicines and medical conditions can have causes that a product questionnaire cannot assess. A doctor or dermatologist can examine your scalp and decide what is appropriate. This app does not diagnose.</p></div><button class="btn" data-act="start">Start again</button>`;
+ if(d.out==='B'){const n={concern:'Main concern',area:'Area',duration:'How long'};return `${demo}<div class="center"><div class="bigi">❓</div><h1>A bit more info needed</h1></div><div class="chips">${d.miss.map(m=>`<span class="pill rx" style="font-size:13px;padding:7px 12px">${n[m]}: not sure</span>`).join('')}</div><button class="btn primary" data-act="start">Answer again</button><button class="btn" data-act="doc">Get professional guidance</button>${S.open==='doc'?'<div class="alert info">Ask a doctor or dermatologist to examine your scalp.</div>':''}`}
+ const m=d.max,tag=d.reassess?'For information':'Relevant option',A=S.a;
+ const rs=[['concern','Main concern'],['duration','Duration'],['area','Area'],['priority','Priority'],['prev','Past use'],['stopped','Why you stopped'],['ease','Ease of application'],['budget','Budget']].filter(([k])=>A[k]&&A[k]!=='unsure').map(([k,l])=>`<li><b>${l}:</b> ${esc(L(k))}</li>`).join('');
+ let notes='';
+ if(d.reassess)notes+=`<div class="alert warn"><b>Consider a professional assessment first.</b> Your answers (unsure about health, no results from a past product, over a year, or a receding hairline) suggest a review is worth having. Options below are for information only.</div>`;
+ if(d.allergy)notes+=`<div class="alert warn">Allergy reported: medicated options hidden.</div>`;
+ const items=[...d.rel,...d.alt];
+ return `${demo}<p class="eyebrow">${d.general?'General hair-care information':'Options worth exploring'}</p><h1>${esc(LBL['concern:'+A.concern])}</h1><p class="small muted">Listed by price, not ranked. Not a diagnosis.</p>${notes}
+ <div class="card"><h3>Why am I seeing this?</h3><ul class="small" style="padding-left:18px;margin:6px 0">${rs}</ul><p class="fine">These are your answers; they decided which products appear. Nothing else was used.</p></div>
+ <div class="card"><h3>What this means</h3><p class="small">${d.general?'You are mainly looking at general care or nutrition. These products support general hair care; they are not treatments for hair loss.':'You described a hair-loss-type concern and want to understand treatment options. This app cannot tell you the cause or what is right for you; a doctor can assess that.'}</p></div>${d.rel.length?`<h2>Relevant options</h2>${d.rel.map(it=>card({...it,max:m},0,tag)).join('')}`:''}
+ ${d.alt.length?`<h2>Other alternatives</h2><p class="small muted">Different category, not a substitute.</p>${d.alt.map(it=>card({...it,max:m},0,'Alternative')).join('')}`:''}
+ ${!items.length?'<div class="alert info">No suitable option in our product data for these answers.</div>':''}
+ ${isFinite(m)&&items.length&&items.every(i=>i.over>0)?`<div class="alert info">All options exceed your ${inr(m)} monthly budget. We have not added a cheaper unsuitable product.</div>`:''}
+ ${d.notSel.length?`<div class="card"><h3>Why other products were not selected</h3>${d.notSel.map(x=>`<p class="small"><b>${esc(x.p.name)}</b><br>${esc(x.r)}</p>`).join('')}<p class="fine">Based on product category only, not on any medical judgement.</p></div>`:''}
+ <div class="card"><h3>What to do next</h3><p class="small">1. Open <b>Details</b> on a card for who it is for and the precautions.<br>2. Compare products and check the cost over 3 and 6 months.<br>3. Read <b>What to expect</b>: no result is guaranteed.<br>4. Talk to a doctor or pharmacist before starting any medicated product.<br>5. Buy only from the official product page.</p></div>
+ ${fbCard()}<p class="fine">${DB.sess?'This assessment is saved to your demo account in this browser.':'Not logged in: this assessment is not attached to any account.'}</p><button class="btn" data-go="compare">Compare selected (${DB.cmp.length})</button><button class="btn" data-act="start">Check again</button>`}
+function fbCard(){const o=id=>`<select id="${id}"><option value="">Choose</option><option>Yes</option><option>Somewhat</option><option>No</option></select>`;
+ return `<div class="card"><h3>Was this helpful?</h3>${S.fbDone?'<p class="small">Thanks. Your feedback was saved in this demo (no personal details).</p>':`<label class="f" for="fb-help">Did this help you understand which options to consider?</label>${o('fb-help')}<label class="f" for="fb-cost">Did you understand the estimated cost?</label>${o('fb-cost')}<label class="f" for="fb-miss">What information was missing? (optional)</label><textarea id="fb-miss" rows="2" maxlength="300"></textarea><p id="fb-err" class="small" role="alert" style="color:var(--bad)"></p><button class="btn" data-act="fb">Send feedback</button>`}</div>`}
+function compare(){
+ const ps=DB.cmp.map(byId).filter(Boolean);
+ if(!ps.length)return `<p class="eyebrow">Compare</p><h1>Compare products</h1><div class="alert info">Nothing selected yet. Choose up to three products.</div>${products().map(p=>`<button class="opt multi" data-act="cmp" data-id="${p.id}"><span class="dot"></span><span>${esc(p.name)} <span class="muted">${inr(p.price)}</span></span></button>`).join('')}`;
+ const row=(l,f)=>{const v=ps.map(f),d=ps.length>1&&new Set(v).size>1;return `<tr class="${d?'df':''}"><th scope="row">${l}${d?' ≠':''}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`};
+ const R=S.res&&S.res.out==='A'?S.res:null,fit=p=>R?(R.rel.some(x=>x.p.id===p.id)?'Shown as relevant to your answers':R.alt.some(x=>x.p.id===p.id)?'Shown as an alternative (different category)':'Not selected for your answers'):'Take the check to see';
+ const rb=S.rb??S.a.budget??'',max=BUD[rb]??Infinity,sum=f=>ps.reduce((a,p)=>a+f(p),0),m=sum(perMonth),t90=sum(p=>total(p,90)),t180=sum(p=>total(p,180)),k90=sum(p=>packs(p,90)),k180=sum(p=>packs(p,180));
+ const diff=isFinite(max)?(m>max?inr(m-max)+' above your monthly budget':inr(max-m)+' below your monthly budget'):'Choose a budget to compare';
+ return `<p class="eyebrow">Compare</p><h1>Side by side</h1><p class="small muted">Highlighted rows (≠) differ. No product is named best; "fit" only reflects your answers.</p><div class="card tw"><table><tr><th></th>${ps.map(p=>`<th>${esc(p.name)}<br><button class="btn ghost" style="min-height:28px;font-size:12px;padding:0" data-act="cmp" data-id="${p.id}">Remove</button></th>`).join('')}</tr>
+ ${row('Fit with your answers',fit)}${row('Category',p=>esc(p.category))}${row('Purpose',p=>nv(p.purpose))}${row('Ingredients',p=>nv(p.ingredients))}${row('Pack size',p=>nv(p.size))}${row('Price',p=>inr(p.price))}${row('30-day cost (est.)',p=>inr(perMonth(p)))}${row('90-day cost (est.)',p=>inr(total(p,90)))}${row('Usage information',p=>nv(p.usage))}${row('Precautions',p=>nv(p.precautions))}${row('Limitations',p=>nv(p.limits))}${row('Verification',p=>VS[p.vs]||VS.none)}</table></div>
+ ${ps.some(p=>p.rx)&&ps.some(p=>!p.rx)?'<div class="alert info">A prescription-category topical and a supplement are different categories, not substitutes.</div>':''}
+ <div class="card"><h3>Routine cost</h3><p class="small">Combined estimate for the selected products.</p><label class="f" for="rb">Monthly budget</label><select id="rb">${[['','No budget set'],...Q.find(q=>q.k==='budget').o].map(([v,l])=>`<option value="${v}" ${rb===v?'selected':''}>${l}</option>`).join('')}</select>
+ <dl class="kv"><dt>30 days</dt><dd>${inr(m)}</dd><dt>90 days (${k90} packs)</dt><dd>${inr(t90)}</dd><dt>180 days (${k180} packs)</dt><dd>${inr(t180)}</dd><dt>Versus budget</dt><dd>${diff}</dd></dl><p class="fine">Estimates use listed pack prices and pack durations, not confirmed on official pages. Actual cost depends on your usage and current price.</p></div>${fbCard()}<button class="btn" data-act="cmpclear">Clear selection</button>`}
+function expect(id){const p=byId(id),e=EXPECT[id]||{before:'—',m1:'—',m23:'—',beyond:'—',claim:'—',evidence:'—'};
+ if(!p)return '<p>Product not found.</p>';
+ const st=[['','Before starting',e.before],['','Month 1',e.m1],['','Months 2–3',e.m23],['','Beyond 3 months',e.beyond]];
+ return `<p class="eyebrow">What to expect</p><h1>${esc(p.name)}</h1><span class="pill rx">No guaranteed results</span>
+ <div class="tlg">${st.map(([i,l,t])=>`<div class="tn"><div class="circ">${i}</div><b>${l}</b><span>${esc(t)}</span></div>`).join('')}</div>
+ <div class="grid3"><div class="tile"><span class="ico"></span><b>Maker's claim</b><span>${esc(e.claim)}</span></div><div class="tile"><span class="ico"></span><b>Evidence</b><span>${esc(e.evidence)}</span></div><div class="tile"><span class="ico"></span><b>Cannot be guaranteed</b><span>Any specific regrowth or timeline. Outcomes vary from person to person.</span></div></div><button class="btn" data-go="track">Track my progress</button>`}
+const td=()=>new Date().toLocaleDateString('en-CA');
+function routineCards(P){const LG=tlog();const days=[];for(let i=27;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toLocaleDateString('en-CA'))}
+ const dn=days.filter(d=>LG[d]==='done').length,ms=days.filter(d=>LG[d]==='missed').length;
+ const tl=[...P.notes.map(n=>({d:n.date,t:'Note: '+n.t})),...P.checks.map(c=>({d:c.date,t:`Check-in: routine ${c.follow}, discomfort ${c.disc}, affordability ${c.afford}, plan: ${c.next}${c.why?' ('+c.why+')':''}${c.note?'. '+c.note:''}`})),...P.photos.map(x=>({d:x.date,t:'Photo added'}))].sort((a,b)=>b.d.localeCompare(a.d));
+ const alertc=P.checks.slice(-1).some(c=>c.disc==='needs advice'||c.next==='seek advice');
+ const sl=(id,o)=>`<select id="${id}">${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+ return `${S.tp?`<div class="card"><h3>Daily calendar</h3><p class="small muted">Tap a day: done → missed → clear.</p><div class="cal">${days.map(d=>`<button class="dayb ${LG[d]||''}" data-act="day" data-id="${d}" aria-label="${d} ${LG[d]||'not logged'}">${+d.slice(8)}<small>${LG[d]==='done'?'✓':LG[d]==='missed'?'✗':''}</small></button>`).join('')}</div><div class="stats"><div class="stat"><b>${dn}</b><span>done</span></div><div class="stat"><b>${ms}</b><span>missed</span></div><div class="stat"><b>${dn+ms?Math.round(dn/(dn+ms)*100)+'%':'—'}</b><span>of logged days</span></div></div></div>`:''}
+ <div class="card"><h3>Monthly check-in</h3><label class="f" for="ck-follow">Did you follow your routine?</label>${sl('ck-follow',['yes','mostly','not really'])}<label class="f" for="ck-disc">Any discomfort or side effects?</label>${sl('ck-disc',['none','mild','needs advice'])}<label class="f" for="ck-afford">Is it affordable to continue?</label>${sl('ck-afford',['yes','a stretch','no'])}<label class="f" for="ck-next">What do you want to do?</label>${sl('ck-next',['continue','seek advice','pause','stop'])}<label class="f" for="ck-why">If pausing or stopping, why?</label>${sl('ck-why',['','too expensive','no expected results','hard to follow','discomfort','other'])}<label class="f" for="ck-note">Changes you noticed (your own words)</label><textarea id="ck-note" rows="2"></textarea><button class="btn primary" data-act="savecheck">Save check-in</button>${alertc?'<div class="alert warn">You reported discomfort or wanted advice. Please speak to a doctor or pharmacist.</div>':''}</div>
+ <div class="card"><h3>My timeline</h3>${tl.length?tl.map(x=>`<div class="tl"><b>${x.d}</b>${esc(x.t)}</div>`).join(''):'<p class="small muted">Nothing yet. Everything here is what you reported yourself.</p>'}</div>`}
+function track(){const P=DB.prog,ph=[...P.photos].sort((a,b)=>a.date.localeCompare(b.date)),f=ph[0],l=ph[ph.length-1];
+ const days=P.start?Math.max(1,Math.round((Date.now()-Date.parse(P.start))/864e5)+1):0;
+ return `<p class="eyebrow">My progress</p><h1>Track your routine</h1><div class="alert info">\u23F3 Progress is measured in months, not days.</div>
+ ${dailyBlock(P)}<div class="card"><h3>My routine</h3><label class="f" for="pp">Product or routine</label><select id="pp"><option value="">Choose</option>${products(true).map(p=>`<option value="${p.id}" ${P.pid===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+ <label class="f" for="ps">Starting date</label><input type="date" id="ps" value="${P.start||''}"><label class="f" for="pr">Reminder</label><select id="pr">${['off','weekly','monthly'].map(x=>`<option ${P.remind===x?'selected':''}>${x}</option>`).join('')}</select>
+ <label class="f" for="pv">Review date (e.g. 3 months)</label><input type="date" id="pv" value="${P.review||''}"><button class="btn primary" data-act="saveprog">Save routine</button>
+ <p class="fine">Reminder settings only \u00B7 no notifications sent.</p>
+ ${days?`<div class="stats"><div class="stat"><b>Day ${days}</b><span>journey</span></div><div class="stat"><b>${P.missed}</b><span>missed</span></div><div class="stat"><b>${P.photos.length}</b><span>photos</span></div></div>`:''}${P.review&&P.review<=new Date().toLocaleDateString('en-CA')?'<div class="alert warn">Your review date has arrived. Consider a professional review.</div>':''}
+ <button class="btn sm" data-act="missed">Log a missed routine</button></div>
+ ${routineCards(P)}<div class="card"><h3>Photos</h3><div class="stats"><div class="stat"><b>\uD83D\uDCD0</b><span>Same angle</span></div><div class="stat"><b>\uD83D\uDCA1</b><span>Same light</span></div><div class="stat"><b>\uD83D\uDCC5</b><span>Monthly</span></div></div><p class="fine">\uD83D\uDD12 Saved on this device only.</p><label class="btn primary" style="cursor:pointer">Upload photo<input type="file" accept="image/*" id="photo-in" hidden></label>
+ ${ph.length>=2?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><img alt="First photo" src="${f.img}" style="width:100%;border-radius:12px"><p class="small center">First · ${f.date}</p></div><div><img alt="Latest photo" src="${l.img}" style="width:100%;border-radius:12px"><p class="small center">Latest · ${l.date}</p></div></div>`:''}
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px">${ph.map(x=>`<div><img alt="Photo ${x.date}" src="${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px"><div class="small center">${x.date}</div><button class="btn ghost" style="min-height:28px;font-size:12px" data-act="delph" data-id="${x.id}">Delete</button></div>`).join('')}</div>
+ <p class="fine">Personal tracking only · the app does not interpret photos or assess progress medically.</p><button class="btn" data-act="wipe">Delete all my progress data</button></div>
+ <div class="card"><h3>How is it going?</h3><textarea id="nt" rows="2" placeholder="Your own notes (shedding, irritation, routine)"></textarea><button class="btn" data-act="addnote">Add note</button>${P.notes.slice().reverse().map(n=>`<p class="small"><b>${n.date}</b> ${esc(n.t)}</p>`).join('')}</div>`}
+function account(){const u=user();
+ if(!u)return `<p class="eyebrow">My account</p><h1>${S.reg?'Create account':'Log in'}</h1><div class="alert warn">Demo login \u00B7 not secure \u00B7 don't reuse a real password.</div>
+ <form data-form="${S.reg?'reg':'login'}" novalidate>${S.reg?'<label class="f" for="fn">Full name</label><input id="fn" autocomplete="name">':''}<label class="f" for="em">Email</label><input id="em" type="email" autocomplete="email"><label class="f" for="pw">Password (min 8 characters)</label><input id="pw" type="password" autocomplete="${S.reg?'new':'current'}-password">
+ ${S.reg?'<label class="f" for="pw2">Confirm password</label><input id="pw2" type="password">':''}<label class="chk"><input type="checkbox" data-act="showpw"> Show password</label><p id="err" role="alert" class="small" style="color:var(--bad)"></p><button class="btn primary" type="submit">${S.reg?'Register':'Log in'}</button></form><button class="btn ghost" data-act="swap">${S.reg?'I already have an account':'Create an account'}</button>`;
+ const mine=DB.assess.filter(x=>x.email===u.email);
+ return `<p class="eyebrow">My account</p><h1>Hello, ${esc(u.name)}</h1><p class="muted small">${esc(u.email)}</p><div class="card"><h3>Saved assessments</h3>${mine.length?mine.map(x=>`<p class="small">${x.date} · ${esc(LBL['concern:'+x.a.concern])} · ${{A:'Options shown',B:'More information needed',C:'Doctor first'}[x.out]}</p>`).join(''):'<p class="small muted">None yet.</p>'}</div>
+ <div class="card"><h3>Previous comparisons</h3>${DB.cmpLog.filter(x=>x.email===u.email).map(x=>`<p class="small">${x.date} · ${x.names.map(esc).join(' vs ')}</p>`).join('')||'<p class="small muted">None yet.</p>'}</div>
+ <div class="card"><h3>Progress history</h3><p class="small">${DB.prog.photos.length} photos · ${DB.prog.notes.length} notes</p><button class="btn ghost" data-go="track" style="padding:0">Open My Progress \u2192</button></div><button class="btn" data-act="logout">Log out</button><button class="btn" data-act="delacct">Delete my account and data</button>`}
+function admin(){
+ if(!S.admin)return `<p class="eyebrow">Admin (demo)</p><h1>Admin sign-in</h1><div class="alert warn">Demo only. Code: <b>admin123</b></div><form data-form="admin"><label class="f" for="ac">Demo code</label><input id="ac" type="password"><p id="err" role="alert" class="small" style="color:var(--bad)"></p><button class="btn primary" type="submit">Enter</button></form><button class="btn ghost" data-go="home">\u2190 Back to customer site</button>`;
+ const t=S.atab,E=DB.ev,ps=products(true);
+ const tabs=`<nav>${ANAV.map(([k,l])=>`<button class="${t===k?'on':''}" data-act="atab" data-id="${k}">${l}</button>`).join('')}<button data-act="alogout">Exit</button></nav>`;
+ let b='';
+ if(t==='overview'||t==='analytics'){const A=DB.assess,st=E.starts||0,cm=E.completes||0,cnt=f=>{const m={};A.forEach(x=>{const v=f(x);if(v)m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])},lst=(r,lab)=>r.length?r.map(([k,v])=>`<p class="small">${esc(lab(k))}: <b>${v}</b></p>`).join(''):'<p class="small muted">No data yet. Run a demo journey.</p>',cc=Object.entries(DB.cc||{}).sort((a,b)=>b[1]-a[1]);
+ b=`<div class="alert info">Real counts from this browser only (demo usage), not business data.</div><div class="grid3">${[['Demo users',DB.users.length],['Completed assessments',A.length],['Completion rate',st?Math.round(cm/st*100)+'%':'—'],['Result views',E.resultViews||0],['Official-site clicks',E.clicks||0]].map(([l,v])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="card"><h3>Funnel (recorded in this browser)</h3>${[['Assessment started',E.starts],['Completed',E.completes],['Results viewed',E.resultViews],['Product explored (What to expect)',E.explored],['Compared (2+ products)',E.compares],['Official link clicked',E.clicks]].map(([l,v])=>`<p class="small">${l}: <b>${v||0}</b></p>`).join('')}</div><div class="card"><h3>Common concerns</h3>${lst(cnt(x=>x.a.concern),k=>LBL['concern:'+k]||k)}</div><div class="card"><h3>Budget ranges</h3>${lst(cnt(x=>x.a.budget),k=>LBL['budget:'+k]||k)}</div><div class="card"><h3>Reasons for stopping a product</h3>${lst(cnt(x=>x.a.stopped),k=>LBL['stopped:'+k]||k)}</div><div class="card"><h3>Most compared</h3>${lst(cc,k=>byId(k)?.name||k)}</div><div class="card"><h3>Feedback (${DB.fb.length})</h3>${['help','cost'].map(k=>`<p class="small">${k==='help'?'Helped understand options':'Understood the cost'}: ${['Yes','Somewhat','No'].map(v=>v+' '+DB.fb.filter(x=>x[k]===v).length).join(' · ')}</p>`).join('')}${DB.fb.filter(x=>x.miss).slice(-5).map(x=>`<p class="small">“${esc(x.miss)}”</p>`).join('')||'<p class="small muted">No written feedback yet.</p>'}</div>`}
+ if(t==='products')b=`<div class="card tw"><table><tr><th>Product</th><th>Price \u20B9</th><th>Pack days</th><th>On</th><th></th></tr>${ps.map(p=>`<tr><td>${esc(p.name)}</td><td><input id="pr-${p.id}" type="number" min="0" value="${p.price}" style="width:80px"></td><td><input id="pd-${p.id}" type="number" min="1" value="${p.packDays}" style="width:64px"></td><td><input type="checkbox" id="pa-${p.id}" ${p.active?'checked':''} style="width:auto"></td><td><button class="btn sm" data-act="saveprod" data-id="${p.id}">Save</button></td></tr>`).join('')}</table></div>
+ <div class="card"><h3>Add product</h3><form data-form="addprod"><label class="f" for="n1">Name</label><input id="n1"><label class="f" for="n2">Price \u20B9</label><input id="n2" type="number" min="1"><label class="f" for="n3">Pack days</label><input id="n3" type="number" min="1" value="30"><label class="f" for="n4">Official product URL</label><input id="n4" type="url" placeholder="https://"><label class="f" for="n5">Ingredients</label><input id="n5"><p id="err" class="small" role="alert" style="color:var(--bad)"></p><button class="btn primary" type="submit">Add</button></form><p class="small muted">Descriptions and precautions are edited in the code for now.</p></div><div class="card"><h3>Edit product details</h3><p class="small muted">Fill only the fields to change.</p><label class="f" for="lk-id">Product</label><select id="lk-id">${ps.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>${[['url','Exact product page (https)'],['img','Product image URL (https)'],['src','Source URL (https)'],['cat','Category'],['size','Pack size'],['ing','Ingredients'],['pur','Purpose'],['prec','Precautions']].map(([k,l])=>`<label class="f" for="lk-${k}">${l}</label><input id="lk-${k}">`).join('')}<label class="f" for="lk-vs">Verification status</label><select id="lk-vs"><option value="">Keep current</option>${Object.entries(VS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn primary" data-act="savelinks">Save changes</button><p class="fine">Only add images you have the right to use.</p></div>`;
+ if(t==='rules')b=`<div class="card tw"><table><tr><th>If</th><th>Then</th><th></th></tr><tr><td>Sudden or patchy loss; scalp pain or sores; medical condition or medication; asked for doctor; scalp concern</td><td>Doctor first, no products</td><td>\uD83D\uDD12 Locked</td></tr><tr><td>Two or more of concern, situation, duration \u201Cnot sure\u201D</td><td>More information needed</td><td>\uD83D\uDD12</td></tr><tr><td>Allergy reported</td><td>Hide medicated products</td><td>\uD83D\uDD12</td></tr><tr><td>Fall, thinning, or hair-loss situation</td><td>Prescription topical as relevant; supplement as alternative</td><td>\uD83D\uDD12</td></tr><tr><td>Growth and maintenance</td><td>Supplement only</td><td>\uD83D\uDD12</td></tr><tr><td>Tried without result, over a year, or receding</td><td>Show professional-assessment banner; options for information only</td><td>\uD83D\uDD12</td></tr></table></div><p class="small muted">Products are listed by price, not ranked. Safety rules are locked in code and change only through review.</p><div class="card"><label class="f" for="gt">Doctor-first guidance text (editable)</label><textarea id="gt" rows="3">${esc(DB.guide)}</textarea><button class="btn primary" data-act="saveguide">Save text</button></div>`;
+ if(t==='pricing')b=`<div class="card tw"><table><tr><th>Product</th><th>Price</th><th>Discounted</th><th>Days</th><th>90-day</th><th>Last verified</th></tr>${ps.map(p=>`<tr><td>${esc(p.name)}</td><td>${inr(p.price)}</td><td>${p.regular?'':'\u2014'}</td><td>${p.packDays}</td><td>${inr(total(p,90))}</td><td>${esc(p.verified||'Not verified')}</td></tr>`).join('')}</table></div><div class="card"><h3>Price history</h3>${Object.entries(DB.hist).map(([id,h])=>`<p class="small"><b>${esc(byId(id)?.name||id)}</b>: ${h.map(x=>x.date+' '+inr(x.price)).join(' \u2192 ')}</p>`).join('')||'<p class="small muted">No edits yet.</p>'}</div>`;
+ if(t==='insights')b=`<div class="alert warn">Fictional demo data, not real customers.</div><div class="card"><h3>Common concerns</h3>${[['Hair fall',42],['Thinning',27],['Growth and maintenance',16],['Scalp',9],['Not sure',6]].map(([l,v])=>`<div class="bars small">${l} ${v}%<div><i style="width:${v}%"></i></div></div>`).join('')}</div><div class="card"><h3>Budget</h3>${[['Under \u20B9500',18],['\u20B9500\u20131,000',39],['\u20B91,000\u20131,500',21],['Above \u20B91,500',8],['Flexible',14]].map(([l,v])=>`<div class="bars small">${l} ${v}%<div><i style="width:${v}%"></i></div></div>`).join('')}</div><p class="small muted">No names, emails or health answers are shown here.</p>`;
+ return `<p class="eyebrow">Admin (demo)</p><h1>${ANAV.find(a=>a[0]===t)[1]}</h1>${tabs}${b}`}
+/* ===== ROUTER ===== */
+const VIEWS={home,quiz,discover,compare,track,account,admin,expect};
+const IC={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',discover:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',compare:'<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>',track:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const TABS=[['home','Home'],['discover','Discover'],['compare','Compare'],['track','Progress'],['account','Account']];
+const FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M12 2c.8 3.2-1.6 4.6-1.6 6.7 0 1.3.9 2.3 2 2.3 0-1.5.9-2.6 1.9-3.3 2.200 2 3.700 4.200 3.700 6.800a6 6 0 0 1-12 0c0-3 1.900-4.700 3-6.800.4.900.9 1.400 1.500 1.500C9.600 7.400 11 5 12 2z"/></svg>';
+const dkey=d=>d.toLocaleDateString('en-CA'),back=n=>{const d=new Date();d.setDate(d.getDate()-n);return dkey(d)};
+function streakInfo(L){L=L||{};const today=L[back(0)]==='done';let cur=0,i=today?0:1;while(L[back(i)]==='done'){cur++;i++}
+ const ks=Object.keys(L).filter(k=>L[k]==='done').sort();let best=0,run=0,prev=null;ks.forEach(k=>{const t=Date.parse(k+'T00:00:00');run=prev!==null&&Math.round((t-prev)/864e5)===1?run+1:1;prev=t;if(run>best)best=run});
+ return{cur,best:Math.max(best,cur),today,risk:cur>0&&!today,L}}
+const MS=[3,7,14,30,60,100];
+function ensure(){const P=DB.prog;P.tr=P.tr||[];P.plog=P.plog||{};if(P.pid&&!P.tr.includes(P.pid)&&Object.keys(P.log||{}).length&&!P.plog[P.pid]){P.plog[P.pid]=P.log;P.tr.push(P.pid)}return P}
+const tlog=id=>{const P=ensure();id=id||S.tp;return id?(P.plog[id]=P.plog[id]||{}):{}};
+function gsi(){const P=ensure();let cur=0,risk=false;P.tr.forEach(id=>{const x=streakInfo(P.plog[id]);cur=Math.max(cur,x.cur);if(x.risk)risk=true});return{cur,risk}}
+function dailyBlock(P){ensure();
+ if(S.tp&&P.tr.includes(S.tp))return `<button class="btn ghost" style="width:auto;margin:0" data-act="closetp">\u2190 All my products</button>${streakCard(S.tp)}<button class="btn sm" data-act="rmtp" data-id="${S.tp}">Stop tracking this product</button>`;
+ const rows=P.tr.map(id=>{const p=byId(id);if(!p)return'';const x=streakInfo(P.plog[id]);return `<div class="trow"><button class="tbtn" data-act="opentp" data-id="${id}"><b>${esc(p.name)}</b><span class="small muted">${x.cur?x.cur+'-day streak':'No streak yet'}${x.risk?' \u00B7 log today':''}</span></button><span class="rf ${x.cur?'':'zero'}">${FL}${x.cur}</span>${x.today?'<span class="pill ok">Done</span>':`<button class="btn sm primary" data-act="qlog" data-id="${id}">Log</button>`}</div>`}).join('');
+ const opts=products(true).filter(p=>!P.tr.includes(p.id)).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ return `<div class="card"><h3>My products</h3><p class="small muted">Pick the product you use, then log it every day to build its streak.</p>${rows||'<p class="small muted">Nothing tracked yet. Add your first product below.</p>'}<label class="f" for="addp">Add a product</label><select id="addp"><option value="">Choose a product</option>${opts}</select><button class="btn primary" data-act="addtp">Start tracking</button></div>`}
+function streakCard(id){const x=streakInfo(tlog(id)),nx=MS.find(m=>m>x.cur),dots=[6,5,4,3,2,1,0].map(n=>{const k=back(n),st=x.L[k];return `<div class="sd ${st==='done'?'done':''} ${n===0?'now':''}" title="${k}">${st==='done'?'\u2713':+k.slice(8)}</div>`}).join('');
+ const msg=x.cur===0?'Log today to start your streak.':x.today?(nx?`Logged for today. ${nx-x.cur} more day${nx-x.cur>1?'s':''} to a ${nx}-day streak.`:'Logged for today. Every milestone is done.'):`Log today to keep your ${x.cur}-day streak going.`;
+ return `<div class="card streak ${x.cur?'':'zero'}"><h3 style="margin-bottom:10px">${esc(byId(id)?.name||'')}</h3><div class="srow">${FL}<div><div class="snum" id="snum">${x.cur}</div><div class="small muted">day streak</div></div></div><div class="sdots" aria-label="Last 7 days">${dots}</div><p class="small muted" style="margin:6px 0 10px">${msg}</p>
+ ${x.today?'<button class="btn" disabled>Done for today</button>':'<button class="btn primary" data-act="today">Log today\u2019s routine</button>'}
+ <div class="stats"><div class="stat"><b>${x.cur}</b><span>current</span></div><div class="stat"><b>${x.best}</b><span>best</span></div><div class="stat"><b>${Object.values(x.L).filter(v=>v==='done').length}</b><span>days done</span></div></div>
+ <div class="badges">${MS.map(m=>`<span class="pill ${x.best>=m?'got':''}">${m} days</span>`).join('')}</div>
+ <p class="fine" style="margin-top:10px">A streak shows you kept the routine. It doesn\u2019t show that the product is working, and results take months. A missed day is fine, just start again.</p></div>`}
+const tab=(k,l,on,go)=>`<button class="${on?'on':''}" data-go="${go||k}" aria-label="${l}" title="${l}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span class="lb">${l}</span>${k==='track'&&gsi().risk?'<i class="dot"></i>':''}</button>`;
+function render(){const [r,arg]=S.route.split(':');const el=document.getElementById('app');el.innerHTML=(r==='home'?'':'<button class="btn ghost" style="width:auto;margin:0 0 6px;padding:0 4px" data-act="back">\u2190 Back</button>')+VIEWS[r](arg);
+ const cur={quiz:'home',expect:'discover'}[r]||r;
+ document.getElementById('nav').innerHTML=r==='admin'?tab('account','Admin',true,'admin')+tab('home','Customer site',false,'home'):TABS.map(([k,l])=>tab(k,l,cur===k)).join('');
+ const c=document.getElementById('chip'),q=gsi();c.hidden=r==='admin';c.className='chip'+(q.cur?'':' zero');c.innerHTML=FL+q.cur;c.setAttribute('aria-label','Routine streak: '+q.cur+' days');
+ el.focus({preventScroll:true});window.scrollTo(0,0)}
+let H=[];function go(r){if(r.startsWith('expect'))ev('explored');if(r!==S.route)H.push(S.route);S.route=r;render()}
+function finish(){S.fbDone=false;const d=decide(S.a,products());S.res=d;DB.assess.push({email:DB.sess,date:new Date().toLocaleDateString('en-CA'),a:{...S.a},out:d.out});ev('completes');go('discover')}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+ const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+ if(a==='showpw'){document.querySelectorAll('input[type=password],input[data-pw]').forEach(i=>{i.type=t.checked?'text':'password';i.dataset.pw=1});return}
+ if(a==='buy'){ev('clicks');return}
+ e.preventDefault&&t.tagName==='A'&&e.preventDefault();
+ if(a==='start'){S.a=blank();S.step=0;S.res=null;ev('starts');go('quiz')}
+ else if(a==='how')document.getElementById('how').scrollIntoView({behavior:'smooth'});
+ else if(a==='demo'){S.a={...blank(),...[{concern:'fall',duration:'m6',area:'overall',priority:'options',prev:'no',ease:'some',form:'unsure',budget:'u500',health:['none']},{concern:'thin',duration:'m12',area:'crown',priority:'options',prev:'past',stopped:'cost',ease:'some',form:'top',budget:'b1',health:['none']},{concern:'thin',duration:'gt12',area:'crown',priority:'options',prev:'past',stopped:'results',ease:'some',form:'top',budget:'b15',health:['none']},{concern:'fall',duration:'m6',area:'overall',priority:'options',prev:'past',stopped:'routine',ease:'very',form:'top',budget:'b1',health:['none']},{concern:'thin',duration:'lt3',area:'hairline',priority:'options',prev:'no',ease:'some',form:'unsure',budget:'b1',health:['sudden']}][+id]};S.demo=+id+1;finish()}
+ else if(a==='explore'){S.res=null;go('discover')}
+ else if(a==='pick'){const q=vis()[S.step],v=t.dataset.v;if(q.multi){let r=S.a[q.k];r=v==='none'?['none']:r.filter(x=>x!=='none');if(v!=='none')r=r.includes(v)?r.filter(x=>x!==v):[...r,v];S.a[q.k]=r}else S.a[q.k]=v;render()}
+ else if(a==='next'){const q=vis()[S.step],v=S.a[q.k];if(!(q.multi?v.length:v)){document.getElementById('err').textContent='Please choose an answer to continue.';return}S.step<vis().length-1?(S.step++,render()):finish()}
+ else if(a==='back'){if(S.route==='quiz'&&S.step>0){S.step--;render()}else{S.route=H.pop()||'home';render()}}
+ else if(a==='prev'){S.step>0?(S.step--,render()):go('home')}
+ else if(a==='doc'){S.open='doc';render()}
+ else if(a==='cmp'){const i=DB.cmp.indexOf(id);if(i>=0)DB.cmp.splice(i,1);else if(DB.cmp.length>=3){alert('You can compare up to 3 products.');return}else{DB.cmp.push(id);(DB.cc=DB.cc||{})[id]=(DB.cc[id]||0)+1;if(DB.cmp.length===2){ev('compares');const u=user();if(u)DB.cmpLog.push({email:u.email,date:new Date().toLocaleDateString('en-CA'),names:DB.cmp.map(x=>byId(x)?.name)})}}dbSave();render()}
+ else if(a==='cmpclear'){DB.cmp=[];dbSave();render()}
+ else if(a==='swap'){S.reg=!S.reg;render()}
+ else if(a==='logout'){swapSess(null);dbSave();render()}
+ else if(a==='saveprog'){Object.assign(DB.prog,{pid:pp.value||null,start:ps.value||null,remind:pr.value,review:pv.value||null});dbSave();render()}
+ else if(a==='today'){tlog()[td()]='done';dbSave();render();const n=document.getElementById('snum');n&&n.classList.add('pop')}
+ else if(a==='addtp'){const v=addp.value;if(!v)return;const P=ensure();P.tr.push(v);P.plog[v]={};S.tp=v;dbSave();render()}
+ else if(a==='opentp'){S.tp=id;render()}
+ else if(a==='closetp'){S.tp=null;render()}
+ else if(a==='qlog'){tlog(id)[td()]='done';dbSave();render()}
+ else if(a==='rmtp'){if(confirm('Stop tracking this product and delete its daily log?')){const P=ensure();P.tr=P.tr.filter(x=>x!==id);delete P.plog[id];S.tp=null;dbSave();render()}}
+ else if(a==='missed'){DB.prog.missed++;dbSave();render()}
+ else if(a==='addnote'){const v=nt.value.trim();if(v){DB.prog.notes.push({date:new Date().toLocaleDateString('en-CA'),t:v});dbSave();render()}}
+ else if(a==='delph'){if(confirm('Delete this photo?')){DB.prog.photos=DB.prog.photos.filter(x=>String(x.id)!==id);dbSave();render()}}
+ else if(a==='wipe'){if(confirm('Delete all photos, notes and routine settings?')){DB.prog={start:null,pid:null,photos:[],notes:[],missed:0,remind:'weekly',review:null,log:{},checks:[]};dbSave();render()}}
+ else if(a==='day'){const L2=tlog(),c=L2[id];if(!c)L2[id]='done';else if(c==='done')L2[id]='missed';else delete L2[id];dbSave();render()}
+ else if(a==='savecheck'){const g=i=>document.getElementById(i).value;DB.prog.checks.push({date:td(),follow:g('ck-follow'),disc:g('ck-disc'),afford:g('ck-afford'),next:g('ck-next'),why:g('ck-why'),note:g('ck-note').trim()});dbSave();render()}
+ else if(a==='wipeall'){if(confirm('Delete ALL demo data in this browser (accounts, answers, photos, notes)?')){try{localStorage.removeItem(K)}catch(e){}location.reload()}}
+ else if(a==='savelinks'){const g=i=>document.getElementById(i).value.trim(),id2=g('lk-id'),o={};
+  if(['lk-url','lk-img','lk-src'].some(i=>g(i)&&!/^https:\/\//.test(g(i)))){alert('Links must start with https://');return}
+  [['url','lk-url'],['img','lk-img'],['category','lk-cat'],['size','lk-size'],['ingredients','lk-ing'],['purpose','lk-pur'],['precautions','lk-prec']].forEach(([k,i])=>{if(g(i))o[k]=g(i)});
+  if(g('lk-src'))o.src=[['Admin-added source',g('lk-src')]];if(g('lk-vs'))o.vs=g('lk-vs');o.verified='Edited by admin '+td()+' (demo; confirm against the live page)';
+  DB.ov[id2]=Object.assign(DB.ov[id2]||{},o);dbSave();render()}
+ else if(a==='atab'){S.atab=id;render()}
+ else if(a==='alogout'){S.admin=false;go('home')}
+ else if(a==='saveprod'){const p=byId(id),np=+document.getElementById('pr-'+id).value,nd=+document.getElementById('pd-'+id).value;if(!(np>0&&nd>0)){alert('Enter a positive price and pack duration.');return}
+  if(np!==p.price)(DB.hist[id]=DB.hist[id]||[{date:'Original',price:p.price}]).push({date:new Date().toLocaleDateString('en-CA'),price:np});
+  DB.ov[id]={price:np,packDays:nd,active:document.getElementById('pa-'+id).checked,verified:'Edited by admin '+new Date().toLocaleDateString('en-CA')+' (demo)'};dbSave();render()}
+ else if(a==='saveguide'){DB.guide=gt.value.trim()||DB.guide;dbSave();alert('Saved.')}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form,err=m=>{document.getElementById('err').textContent=m},v=i=>(document.getElementById(i)?.value||'').trim();
+ const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return String(h)};
+ if(k==='admin'){if(v('ac')==='admin123'){S.admin=true;render()}else err('Incorrect demo code.')}
+ if(k==='reg'||k==='login'){const em=v('em').toLowerCase(),pw=document.getElementById('pw').value;
+  if(!/^\S+@\S+\.\S+$/.test(em))return err('Enter a valid email address.');if(pw.length<8)return err('Password must be at least 8 characters.');
+  if(k==='reg'){if(!v('fn'))return err('Enter your full name.');if(pw!==document.getElementById('pw2').value)return err('Passwords do not match.');if(DB.users.some(u=>u.email===em))return err('That email is already registered.');DB.users.push({id:'u'+Date.now(),name:v('fn'),email:em,h:hash(pw)});swapSess(em)}
+  else{const u=DB.users.find(u=>u.email===em&&u.h===hash(pw));if(!u)return err('Email or password is incorrect.');swapSess(em)}
+  dbSave();render()}
+ if(k==='addprod'){const n=v('n1'),pr=+v('n2'),d=+v('n3'),url=v('n4');if(!n||!(pr>0)||!(d>0)||!/^https?:\/\//.test(url))return err('Name, positive price, pack days and a valid https URL are required.');
+  DB.custom.push({id:'c'+Date.now(),name:n,category:'Added by admin',format:'\u2014',size:'\u2014',price:pr,regular:null,packDays:d,rx:false,art:'jar',purpose:'Added by admin (demo): add verified details.',ingredients:v('n5')||'Not provided',precautions:'Not provided',doctor:'Check with a doctor or pharmacist.',why:'',limits:'Not verified',url,active:true,verified:'Not verified'});dbSave();render()}
+});
+document.addEventListener('change',e=>{if(e.target.id!=='photo-in'||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);DB.prog.photos.push({id:Date.now(),date:new Date().toLocaleDateString('en-CA'),img:c.toDataURL('image/jpeg',.72)});dbSave();render()};im.onerror=()=>alert('That file could not be read as an image.');im.src=r.result};r.readAsDataURL(e.target.files[0])});
+document.addEventListener('change',e=>{const m=/^f-(\w+)$/.exec(e.target.id);if(m){S.f[m[1]]=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='rb'){S.rb=e.target.value;render()}});
+render();
+</script>
+</body>
+</html>
